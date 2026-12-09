@@ -4,11 +4,14 @@ name: Build Hesabati APK
 on:
   workflow_dispatch:
   push:
-    branches: [main, master]
+    branches:
+      - main
+      - master
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -29,12 +32,12 @@ jobs:
 
       - name: Extract project
         run: unzip Hesabati_Android_Project.zip -d source
-    
-            - name: Inspect JVM settings
+
+      - name: Inspect JVM settings
         run: |
           find source -name "build.gradle" -o -name "build.gradle.kts"
           grep -RniE 'jvmTarget|sourceCompatibility|targetCompatibility|kotlinOptions' source --include="*.gradle" --include="*.gradle.kts" || true
-     
+
       - name: Build APK
         run: gradle -p source --no-daemon assembleDebug
 
