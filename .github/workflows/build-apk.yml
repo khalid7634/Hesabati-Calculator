@@ -29,7 +29,12 @@ jobs:
 
       - name: Extract project
         run: unzip Hesabati_Android_Project.zip -d source
-
+    
+            - name: Inspect JVM settings
+        run: |
+          find source -name "build.gradle" -o -name "build.gradle.kts"
+          grep -RniE 'jvmTarget|sourceCompatibility|targetCompatibility|kotlinOptions' source --include="*.gradle" --include="*.gradle.kts" || true
+     
       - name: Build APK
         run: gradle -p source --no-daemon assembleDebug
 
